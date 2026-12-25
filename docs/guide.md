@@ -2,85 +2,130 @@
 
 [처음 화면으로](../README.md)
 
-Windows에서는 `lastj` 대신 `.\lastj.exe`, Mac과 Linux에서는 `./lastj`로 실행합니다.
+LastJ는 터미널에서 명령으로 실행하는 CLI 도구입니다. 이 설명서의 `lastj`는 운영체제에 따라 이렇게 적습니다.
+
+| 운영체제 | 적는 법 |
+|---|---|
+| Linux, Mac | `./lastj` |
+| Windows 명령 프롬프트(CMD) | `lastj` |
+| Windows PowerShell | `.\lastj` |
+
+## 실행 환경
+
+| 운영체제 | 필요한 버전 |
+|---|---|
+| Linux | 커널 3.2 이상 (RHEL, CentOS는 7 이상). x86-64, ARM64 |
+| Windows | Windows 10, Windows Server 2016 이상 |
+| Mac | macOS 12 이상 |
+
+Java, Maven, Gradle, Git, SVN은 없어도 됩니다. 서버가 이보다 오래됐으면 WAR 파일을 다른 PC에 복사해 진단하십시오. 진단할 시스템의 Java 버전은 상관없습니다.
 
 ## 처음 실행하기
 
-점검할 WAR 파일을 압축을 푼 폴더에 복사해 두면 편합니다. 아래 `app.war`를 그 파일 이름으로 바꾸십시오.
-
-**Windows**
-
-`lastj.exe`를 더블클릭하고, 열린 창에 WAR 파일이나 폴더를 끌어다 놓은 뒤 Enter를 누릅니다. 명령으로 실행하려면 이렇게 합니다.
-
-```
-.\lastj.exe scan app.war
-```
-
-「Windows의 PC 보호」 창이 나오면 「추가 정보」를 누르고 「실행」을 누릅니다.
-
-**Mac**
-
-```
-tar xzf lastj_darwin_arm64.tar.gz
-xattr -d com.apple.quarantine lastj
-./lastj scan app.war
-```
-
-두 번째 줄은 「확인되지 않은 개발자」 경고를 없앱니다. `No such xattr`라고 나오면 그대로 넘어가면 됩니다.
-
 **Linux**
 
-```
+```sh
+curl -LO https://github.com/springware-rnd/lastj/releases/latest/download/lastj_linux_amd64.tar.gz
 tar xzf lastj_linux_amd64.tar.gz
 ./lastj scan app.war
 ```
 
-소스가 있으면 WAR 대신 소스 폴더나 저장소 주소를 넣어 보십시오. 고칠 파일과 줄까지 나옵니다.
+**Mac**
 
+Intel Mac은 파일 이름의 `arm64`를 `amd64`로 바꿉니다.
+
+```sh
+curl -LO https://github.com/springware-rnd/lastj/releases/latest/download/lastj_darwin_arm64.tar.gz
+tar xzf lastj_darwin_arm64.tar.gz
+./lastj scan app.war
 ```
-./lastj scan /home/app/library
-./lastj scan https://git.example.com/team/app.git --user 계정
+
+브라우저로 내려받아 「확인되지 않은 개발자」 경고가 나오면 `xattr -d com.apple.quarantine lastj`를 한 번 실행합니다.
+
+**Windows**
+
+1. [lastj_windows_amd64.zip](https://github.com/springware-rnd/lastj/releases/latest/download/lastj_windows_amd64.zip)을 받아 `C:\lastj`에 압축을 풉니다.
+2. 시작 메뉴에서 `cmd`를 찾아 명령 프롬프트를 엽니다.
+3. 아래 명령을 실행합니다. 경로에 빈칸이 있으면 큰따옴표로 묶습니다.
+
+```bat
+cd /d C:\lastj
+lastj scan "D:\배포 파일\app.war"
 ```
+
+명령 창이 익숙하지 않으면 `lastj.exe`를 더블클릭해 열린 창에 WAR 파일을 끌어다 놓아도 됩니다. 이때 「Windows의 PC 보호」 창이 나오면 「추가 정보」, 「실행」을 차례로 누릅니다. 보고서는 `lastj.exe`와 같은 폴더에 생깁니다.
+
+## 진단할 대상
+
+| 대상 | 명령 |
+|---|---|
+| WAR, EAR 파일 | `lastj scan app.war` |
+| 배포 폴더, 소스 폴더 | `lastj scan /home/app/library` |
+| Git 저장소 | `lastj scan https://git.example.com/team/app.git --user 계정` |
+| Git 브랜치나 태그 | `lastj scan https://git.example.com/team/app.git --ref main --user 계정` |
+| SVN 저장소 | `lastj scan https://svn.example.com/svn/app/trunk --user 계정` |
+| SVN 저장소 (svn://) | `lastj scan svn://svn.example.com/app/trunk --user 계정` |
+
+`--user`를 붙이면 암호를 묻습니다. GitHub처럼 암호 대신 토큰을 쓰는 곳은 토큰을 입력합니다. 운영 중인 것을 확인하려면 실제로 배포된 WAR를, 고칠 곳까지 알려면 소스를 진단하십시오.
+
+진단할 때는 대상을 읽기만 하고, 저장소에서 받은 소스는 디스크에 쓰지 않습니다. `--fix`를 붙이면 고칠 사본을 새 폴더에 만듭니다.
+
+## 자주 쓰는 선택 항목
+
+| 선택 항목 | 하는 일 |
+|---|---|
+| `-o result.html` | 보고서 파일 이름을 정합니다. 기본은 실행한 폴더의 `lastj-report.html`입니다 |
+| `--offline` | 인터넷에 접속하지 않습니다 |
+| `--maven-repo 주소` | 사내 라이브러리 저장소(Nexus 등)를 함께 찾습니다 |
+| `--fix` | 저장소의 사본을 자동으로 고칩니다 |
+| `--lang en` | 화면과 보고서를 영어로 만듭니다. 환경 변수 `LASTJ_LANG`으로도 정합니다 |
+| `--help` | 전체 선택 항목을 봅니다 |
+
+같은 이름의 보고서가 있으면 만든 시각을 붙여 `report-backup` 폴더로 옮깁니다(예: `report-backup/lastj-report-20261225-103015.html`).
+
+## 프록시를 거쳐야 할 때
+
+회사 프록시를 거쳐 인터넷에 접속하면 실행하기 전에 주소를 지정합니다.
+
+```sh
+export HTTPS_PROXY=http://proxy.example.com:8080
+```
+
+Windows 명령 프롬프트에서는 이렇게 합니다.
+
+```bat
+set HTTPS_PROXY=http://proxy.example.com:8080
+```
+
+## 스크립트에서 실행하기
+
+WAR 파일이나 폴더를 진단할 때는 실행 중에 묻는 것이 없어 cron이나 CI에서 실행할 수 있습니다. 저장소를 진단할 때는 암호를 환경 변수 `LASTJ_PASSWORD`로 주면 묻지 않습니다. 종료 코드는 아래와 같습니다. 취약점이 나와도 진단이 끝나면 0입니다.
+
+| 종료 코드 | 뜻 |
+|:-:|---|
+| 0 | 끝남 |
+| 1 | 오류 |
+| 2 | 잘못된 명령 |
+| 3 | 끝났지만 읽지 못한 파일이 있음. 보고서는 만듭니다 |
 
 ## 밖으로 나가는 정보
 
-- **읽기만 합니다.** 점검하는 시스템을 실행하거나 고치지 않습니다. 운영 서버에 설치할 필요 없이, WAR 파일을 PC에 복사해 점검하면 됩니다.
-- **소스, WAR 파일, 보고서를 밖으로 보내지 않습니다.** 보고서는 내 PC에만 생깁니다.
+- **읽기만 합니다.** 진단하는 시스템을 실행하거나 고치지 않습니다. 운영 서버에 올릴 필요 없이, WAR 파일을 다른 PC에 복사해 진단해도 됩니다.
+- **소스, WAR 파일, 보고서를 밖으로 보내지 않습니다.** 보고서는 명령을 실행한 컴퓨터에만 생깁니다.
 - **인터넷에서는 자료를 내려받기만 합니다.** 최신 취약점 자료와 공개 라이브러리를 받으며, 이때 공개 저장소에 전달되는 것은 이미 공개된 라이브러리의 이름과 버전뿐입니다. 사내 라이브러리 이름은 공개 저장소에 보내지 않습니다.
-- **접속을 아예 막을 수도 있습니다.** WAR 파일이나 폴더를 점검할 때 `--offline`을 붙이면 인터넷에 접속하지 않습니다. 이때 취약점까지 보려면 아래 「폐쇄망에서 쓰기」의 자료 파일이 필요합니다.
+- **접속을 아예 막을 수도 있습니다.** WAR 파일이나 폴더를 진단할 때 `--offline`을 붙이면 인터넷에 접속하지 않습니다. 이때 취약점까지 보려면 아래 「폐쇄망에서 쓰기」의 자료 파일이 필요합니다.
 
 ## 폐쇄망에서 쓰기
 
-1. 인터넷이 되는 PC에서 `./lastj pack`을 실행합니다. 최신 취약점 자료가 `lastj-pack-날짜.lastjpack` 파일로 만들어집니다.
+1. 인터넷이 되는 PC에서 `lastj pack`을 실행합니다. 최신 취약점 자료가 `lastj-pack-날짜.lastjpack` 파일로 만들어집니다.
 2. 실행 파일과 이 파일을 폐쇄망의 같은 폴더에 넣습니다.
-3. `./lastj scan app.war --offline`을 실행합니다.
+3. `lastj scan app.war --offline`을 실행합니다.
 
-이 파일이 없으면 라이브러리 목록은 나오지만 취약점은 확인할 수 없습니다.
+이 파일이 없으면 라이브러리 목록은 나오지만 취약점은 확인할 수 없습니다. 새로 나온 취약점까지 보려면 파일을 다시 만들어 반입하십시오.
 
-## 명령
+반입할 PC와 폐쇄망 서버의 운영체제가 다르면, 실행 파일은 폐쇄망 서버에 맞는 것을 받으십시오. 자료 파일은 운영체제와 상관없이 같습니다.
 
-```
-lastj scan app.war
-lastj scan app.ear -o result.html
-lastj scan https://git서버/그룹/저장소.git --ref main --user 계정
-lastj scan https://svn서버/svn/프로젝트/trunk --user 계정
-lastj scan svn://svn서버/프로젝트/trunk --user 계정
-lastj --help           # 전체 선택 항목
-```
-
-Windows에서는 `lastj.exe`를 더블클릭하고, 열린 창에 WAR 파일이나 폴더를 끌어다 놓아도 됩니다. 실행 파일 아이콘 위에 바로 끌어다 놓아도 됩니다. 이때 보고서는 실행 파일과 같은 폴더에 생깁니다.
-
-보고서는 실행한 폴더에 `lastj-report.html`로 만들어집니다. 다른 이름은 `-o`로 정합니다. 같은 이름의 보고서가 있으면 만든 시각을 붙여 같은 곳의 `report-backup` 폴더로 옮깁니다(예: `report-backup/lastj-report-20261225-103015.html`).
-
-종료 코드는 0이 끝남, 1이 오류, 2가 잘못된 명령, 3이 끝났지만 읽지 못한 파일이 있음입니다. 3이어도 보고서는 만듭니다.
-
-진단할 때는 Git, SVN, Java를 설치할 필요가 없습니다. 대상은 읽기만 하고, 저장소에서 받은 소스는 디스크에 쓰지 않습니다. `--fix`를 붙이면 고칠 사본을 새 폴더에 만듭니다.
-
-화면과 보고서의 언어는 `--lang`으로 정합니다. `ko`와 `en`이 있고 기본은 `ko`입니다. 환경 변수 `LASTJ_LANG`으로도 정할 수 있습니다.
-
-```
-lastj scan app.war --lang en
-```
+소스를 진단하는데 라이브러리 파일이 소스에 없으면 `--maven-repo`로 사내 저장소 주소를 지정하십시오.
 
 ## 보고서에 담기는 것
 
@@ -119,9 +164,9 @@ lastj scan 대상 --deps deps.txt     # mvn dependency:tree 또는 gradle depend
 
 ## 자동 수정
 
-라이브러리는 쓰는 법이 그대로인 버전까지만 올립니다. 메이저 버전이 바뀌어 코드를 고쳐야 할 수 있는 것은 `--fix-also major`를 붙여야 올리고, 붙이지 않으면 보고서에 남깁니다.
-
 저장소(git, svn)를 진단할 때 `--fix`를 붙이면 저장소를 새 폴더에 내려받아, 보고서가 고치라고 한 것 가운데 글자를 바꾸면 끝나는 것을 고칩니다. 기본은 꺼져 있습니다. 저장소에는 올리지 않으며, 고친 폴더를 IDE로 열어 작업을 이어 갑니다. 폴더나 WAR처럼 소스 저장소가 아닌 대상은 고치지 않습니다.
+
+라이브러리는 쓰는 법이 그대로인 버전까지만 올립니다. 버전의 첫 숫자가 바뀌어 코드를 고쳐야 할 수 있는 것은 `--fix-also major`를 붙여야 올리고, 붙이지 않으면 보고서에 남깁니다.
 
 ```
 lastj scan https://git.example.com/team/app.git --fix
