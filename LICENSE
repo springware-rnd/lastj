@@ -1,0 +1,139 @@
+# LastJ 사용 조건
+
+Copyright (c) 2026 스프링웨어 (https://www.springware.kr)
+
+(An English translation follows the Korean text. The Korean text prevails.)
+
+LastJ를 내려받거나 사용하면 이 조건에 동의한 것으로 봅니다. 동의하지 않으면 사용할 수 없습니다.
+
+## 제1조 (뜻)
+
+1. 「프로그램」은 스프링웨어가 배포하는 LastJ 실행 파일과 그 안에 든 자료, 안내 문서를 말합니다.
+2. 「결과물」은 프로그램을 실행해 만든 보고서, 진단 팩, 수정된 소스를 말합니다.
+
+## 제2조 (무료로 쓸 수 있는 경우)
+
+다음 경우에는 무료로 설치하고 사용할 수 있습니다.
+
+1. 개인이 돈을 벌 목적 없이 학습, 연구, 취미로 쓰는 경우
+2. 정부기관, 학교, 공익단체 등 비영리 기관이 쓰는 경우
+3. 법인이나 개인사업자가 자기 업무와 자기 시스템에 쓰는 경우
+
+## 제3조 (상업 라이선스가 필요한 경우)
+
+1. 대가를 받고 다른 사람의 프로젝트나 서비스를 수행하면서 쓰려면 스프링웨어의 상업 라이선스를 먼저 받아야 합니다. 시스템 통합(SI), 외주, 컨설팅, 프리랜서 용역이 이에 해당합니다.
+2. 일을 맡긴 곳이 제2조에 따라 무료로 쓸 수 있는 곳이어도, 그 일을 맡아 수행하는 쪽에는 상업 라이선스가 필요합니다.
+
+## 제4조 (복사)
+
+제2조의 사용에 필요한 만큼 복사할 수 있습니다. 같은 기관 안의 여러 PC에 설치하거나, 폐쇄망에 반입하거나, 백업하는 것이 포함됩니다.
+
+## 제5조 (금지하는 것)
+
+스프링웨어의 서면 허락 없이 다음을 할 수 없습니다.
+
+1. 프로그램을 수정하거나 프로그램을 바탕으로 다른 프로그램을 만드는 것
+2. 역컴파일, 역어셈블 등으로 소스 코드나 내부 구조를 알아내는 것
+3. 프로그램에 든 자료를 따로 뽑아내어 쓰는 것
+4. 프로그램을 다른 사람에게 배포, 판매, 대여하거나 온라인 서비스로 제공하는 것. 공식 내려받기 주소를 알려 주는 것은 괜찮습니다.
+5. 저작권 표시와 라이선스 고지를 지우거나 바꾸는 것
+
+다만 관계 법령이 허락 없이도 할 수 있다고 정한 것은 금지하지 않습니다.
+
+## 제6조 (결과물)
+
+스프링웨어는 결과물에 대해 권리를 주장하지 않습니다. 제2조나 상업 라이선스에 따라 만든 결과물은 자유롭게 쓰고 다른 사람에게 줄 수 있습니다. 결과물에 든 글꼴과 공개 자료는 각자의 라이선스를 따릅니다.
+
+## 제7조 (오픈소스와 공개 자료)
+
+프로그램에 든 오픈소스와 공개 자료는 이 조건이 아니라 각자의 라이선스를 따르며, 이 조건은 그 라이선스가 준 권리를 제한하지 않습니다. 목록은 `THIRD_PARTY_NOTICES.txt`나 `lastj licenses`에서 볼 수 있습니다.
+
+## 제8조 (권리)
+
+프로그램에 대한 권리는 스프링웨어에 있습니다. 이 조건은 사용을 허락하는 것이며 권리를 넘기는 것이 아닙니다.
+
+## 제9조 (보증과 책임)
+
+1. 프로그램은 있는 그대로 제공합니다. 진단이 정확하거나 빠짐없다는 것, 수정된 소스가 정상으로 동작한다는 것을 보증하지 않습니다. 적용하기 전에 직접 검토하고 시험해야 합니다.
+2. 스프링웨어는 법이 허용하는 범위에서 프로그램 사용으로 생긴 손해를 책임지지 않습니다. 스프링웨어의 고의나 중대한 과실로 생긴 손해는 예외입니다.
+
+## 제10조 (위반)
+
+이 조건을 어기면 사용 허락이 끝납니다. 다만 처음 위반한 경우 통지를 받은 날부터 30일 안에 바로잡으면 계속 쓸 수 있습니다. 허락이 끝나면 프로그램을 모두 지워야 합니다.
+
+## 제11조 (적용)
+
+1. 이 조건은 함께 배포된 버전에 적용됩니다. 이미 배포한 버전의 조건을 나중에 바꾸지 않습니다.
+2. 대한민국 법을 따릅니다. 한국어와 영어의 뜻이 다르면 한국어가 우선합니다.
+
+상업 라이선스 문의: https://www.springware.kr
+
+---
+
+# LastJ Terms of Use (English translation)
+
+Copyright (c) 2026 Springware (https://www.springware.kr)
+
+By downloading or using LastJ, you agree to these terms. If you do not agree, you may not use it.
+
+## 1. Definitions
+
+1. "Program" means the LastJ executable files distributed by Springware, the data contained in them, and the accompanying documentation.
+2. "Output" means the reports, diagnostic packs and modified source code produced by running the Program.
+
+## 2. Free use
+
+You may install and use the Program free of charge in the following cases:
+
+1. an individual uses it for study, research or hobby, without the purpose of making money;
+2. a noncommercial organization, such as a government agency, school or public interest organization, uses it;
+3. a legal entity or sole proprietor uses it for its own business and its own systems.
+
+## 3. Use that requires a commercial license
+
+1. To use the Program while performing a project or service for another party for a fee, you must first obtain a commercial license from Springware. This includes system integration, outsourcing, consulting and freelance contract work.
+2. Even when the party that ordered the work may use the Program free of charge under Section 2, the party that performs the work needs a commercial license.
+
+## 4. Copies
+
+You may make the copies needed for the use permitted in Section 2. This includes installing the Program on several PCs within the same organization, bringing it into an isolated network, and making backups.
+
+## 5. Prohibited acts
+
+Without written permission from Springware, you may not:
+
+1. modify the Program or create another program based on it;
+2. discover its source code or internal structure by decompiling, disassembling or similar means;
+3. extract the data contained in the Program and use it separately;
+4. distribute, sell, rent or lend the Program to others, or provide it as an online service. Sharing the official download address is allowed;
+5. remove or change copyright or license notices.
+
+These terms do not prohibit acts that applicable law allows without permission.
+
+## 6. Output
+
+Springware claims no rights in the Output. You may freely use Output made under Section 2 or a commercial license and give it to others. Fonts and public data contained in the Output remain under their own licenses.
+
+## 7. Open source software and public data
+
+Open source software and public data contained in the Program are governed by their own licenses, not by these terms, and these terms do not limit the rights granted by those licenses. See `THIRD_PARTY_NOTICES.txt` or run `lastj licenses` for the list.
+
+## 8. Ownership
+
+Springware holds the rights in the Program. These terms permit use and do not transfer any rights.
+
+## 9. Warranty and liability
+
+1. The Program is provided as is. Springware does not warrant that a diagnosis is accurate or complete, or that modified source code works correctly. You must review and test the results yourself before applying them.
+2. To the extent permitted by law, Springware is not liable for damage arising from the use of the Program, except for damage caused by Springware's intent or gross negligence.
+
+## 10. Violation
+
+If you violate these terms, your permission to use the Program ends. For a first violation, you may continue to use it if you correct the violation within 30 days of receiving notice. When your permission ends, you must delete all copies of the Program.
+
+## 11. Application
+
+1. These terms apply to the version they are distributed with. Springware will not later change the terms of a version already distributed.
+2. These terms are governed by the laws of the Republic of Korea. If the Korean and English texts differ in meaning, the Korean text prevails.
+
+Commercial license inquiries: https://www.springware.kr
