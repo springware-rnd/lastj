@@ -122,6 +122,9 @@ WAR 파일 대신 소스를 진단하면 고칠 파일과 줄까지 나옵니다
 | 소스 폴더 | `lastj scan /home/app/library` |
 | Git 저장소 | `lastj scan https://git.example.com/team/app.git --user 계정` |
 | SVN 저장소 | `lastj scan https://svn.example.com/svn/app/trunk --user 계정` |
+| Git 저장소 진단과 자동 수정 | `lastj scan https://git.example.com/team/app.git --user 계정 --fix` |
+
+`--fix`는 SVN 저장소에도 쓸 수 있습니다. 원래 저장소는 그대로 두고, 새 폴더에 내려받은 사본을 고칩니다. ([자동 수정](docs/guide.md#자동-수정))
 
 Linux와 Mac에서는 `lastj`를 `./lastj`로 적습니다. 실행 환경, 프록시 설정, 전체 명령은 [사용 설명서](docs/guide.md)에 있습니다.
 
