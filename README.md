@@ -2,7 +2,7 @@
 
 <h1><img src="assets/icon.svg" width="40" height="40" alt="" align="top">&nbsp;LastJ</h1>
 
-**오래된 Java 시스템의 취약점과 지원 종료를 진단하고,<br>새 버전으로 옮기는 방법을 보고서로 정리하는 CLI 도구입니다.**
+**오래된 Java 시스템의 취약점과 지원 종료를 진단하고,<br>새 버전으로 옮기는 방법을 안내하며, 단순한 수정은 자동으로 하는 CLI 도구입니다.**
 
 `lastj scan app.war`
 
