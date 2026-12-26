@@ -203,6 +203,7 @@ Git이나 SVN 저장소를 진단할 때 `--fix`를 붙이면, 저장소를 새 
 
 ```
 lastj scan https://git.example.com/team/app.git --fix
+lastj scan https://git.example.com/team/app.git --fix --fix-release 4.3.2
 lastj scan https://git.example.com/team/app.git --fix --fix-release 5.1 --fix-also charset=MS949,locale
 ```
 
@@ -232,7 +233,14 @@ lastj scan https://git.example.com/team/app.git --fix --fix-release 5.1 --fix-al
 
 ### 전자정부 표준프레임워크 버전
 
-옮길 수 있는 버전이 여럿이면 최신 정식 버전으로 수정합니다. 다른 버전(베타 포함)으로 수정하려면 `--fix-release`로 지정합니다.
+`--fix`만 붙이면 전자정부의 주 버전은 바꾸지 않습니다. 주 버전을 바꾸려면 `--fix-release`로 옮길 버전을 지정합니다.
+
+| 현재 버전 | `--fix`만 붙일 때 | 버전을 지정할 때 |
+|---|---|---|
+| 3.x | 전자정부는 그대로 두고, 사용법이 바뀌지 않는 라이브러리만 올립니다 | `--fix-release 4.3.2` 또는 `--fix-release 5.1`(베타) |
+| 4.3.2 이전의 4.x | 전자정부를 4.3.2로 올립니다 | `--fix-release 5.1`(베타) |
+
+`--fix-also major`를 붙이면 3.x도 최신 정식 버전인 4.3.2로 올립니다.
 
 ### 수정 결과
 
