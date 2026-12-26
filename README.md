@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="72" height="72" alt="">
-
-# LastJ
+<h1><img src="assets/icon.svg" width="44" height="44" alt="" align="center">&nbsp;LastJ</h1>
 
 **오래된 Java 시스템의 취약점과 지원 종료를 진단하고,<br>새 버전으로 옮기는 방법을 보고서로 정리하는 CLI 도구입니다.**
 
