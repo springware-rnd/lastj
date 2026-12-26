@@ -122,9 +122,9 @@ WAR 파일 대신 소스를 진단하면 고칠 파일과 줄까지 나옵니다
 | 소스 폴더 | `lastj scan /home/app/library` |
 | Git 저장소 | `lastj scan https://git.example.com/team/app.git --user 계정` |
 | SVN 저장소 | `lastj scan https://svn.example.com/svn/app/trunk --user 계정` |
-| Git 저장소 진단과 자동 수정 | `lastj scan https://git.example.com/team/app.git --user 계정 --fix` |
+| 전자정부 3.x를 4.3.2로 자동 수정 | `lastj scan https://git.example.com/team/app.git --user 계정 --fix --fix-release 4.3.2` |
 
-`--fix`는 SVN 저장소에도 쓸 수 있습니다. 원래 저장소는 그대로 두고, 새 폴더에 내려받은 사본을 고칩니다. ([자동 수정](docs/guide.md#자동-수정))
+자동 수정은 Git과 SVN 저장소에 쓸 수 있습니다. 원래 저장소는 그대로 두고, 새 폴더에 내려받은 사본을 고칩니다. 전자정부 3.x에서 `--fix`만 붙이면 전자정부 버전은 그대로 두고, 사용법이 바뀌지 않는 라이브러리만 올립니다. ([자동 수정](docs/guide.md#자동-수정))
 
 Linux와 Mac에서는 `lastj`를 `./lastj`로 적습니다. 실행 환경, 프록시 설정, 전체 명령은 [사용 설명서](docs/guide.md)에 있습니다.
 
@@ -138,7 +138,7 @@ Linux와 Mac에서는 `lastj`를 `./lastj`로 적습니다. 실행 환경, 프�
 ## 사용 조건과 범위
 
 **비용**<br>
-회사나 기관이 자기 시스템에 쓰는 것은 무료이며, 기간과 횟수 제한이 없습니다. 대가를 받고 다른 회사의 시스템에 쓰려면(SI, 외주, 컨설팅) 상업 라이선스가 필요합니다. ([사용 조건](LICENSE))
+회사나 기관이 자기 시스템에 쓰는 것은 무료이며, 기간과 횟수 제한이 없습니다. 기관이나 회사의 시스템을 위탁받아 개발하거나 유지보수하는 업체는 상업 라이선스가 필요합니다. SI, 외주, 컨설팅도 같습니다. ([사용 조건](LICENSE))
 
 **자동 수정 범위**<br>
 라이브러리 버전, 바뀐 패키지와 클래스 이름, JSP와 web.xml의 옛 표기, JVM 옵션을 자동으로 고칩니다. 새로 작성해야 하는 코드, 업무 내용을 알아야 하는 수정, 시험은 담당자가 해야 합니다. ([자동 수정](docs/guide.md#자동-수정))
