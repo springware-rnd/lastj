@@ -19,6 +19,8 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 | 인터넷 없이 사용 | O | O | O | O | △ | X | X | X |
 | 소스 없이 WAR·EAR 진단 | O | O | O | △ | O | △ | X | X |
 | 알려진 취약점(CVE) | O | O | O | O | O | O | O | O |
+| 취약점 자료 | OSV | GitHub Advisory | GitHub Advisory | OSV | NVD, OSS Index | 자체 DB (NVD 등 참고) | GitHub Advisory | Mend.io |
+| NVD 이름 대조 | X | X | △ (기본 꺼짐) | X | O | X | X | X |
 | 비용 | 자기 점검 무료, 대가를 받는 업무는 유료 | 무료 | 무료 | 무료 | 무료 | 무료 한도와 유료 | GitHub에서 무료 | IDE에 포함 |
 
 - **사용 여부 △:** 소스가 있을 때 취약한 코드를 호출하는지 확인합니다.
@@ -27,6 +29,7 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 - **OSV-Scanner:** WAR·EAR는 `--x-plugins=java/archive` 옵션이 필요합니다.
 - **Snyk:** 일반 WAR는 압축을 풀어 jar를 점검하며 Maven이 필요합니다.
 - **Dependabot:** GitHub 저장소에서 동작합니다.
+- **NVD 이름 대조:** NVD의 제품 이름(CPE)으로 라이브러리를 직접 대조합니다. OSV·GitHub 자료에 없는 CVE가 더 나올 수 있고 오탐도 늘어납니다.
 
 ## 업그레이드·변환 도구
 
@@ -48,10 +51,10 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 
 - [Trivy Java 지원](https://trivy.dev/docs/latest/guide/coverage/language/java), [Grype](https://github.com/anchore/grype)
 - OSV-Scanner [지원 대상](https://google.github.io/osv-scanner/supported-languages-and-lockfiles), [오프라인](https://google.github.io/osv-scanner/usage/offline-mode), [자동 수정](https://google.github.io/osv-scanner/experimental/guided-remediation)
-- [Dependency-Check 분석기](https://dependency-check.github.io/DependencyCheck/analyzers/index.html)
+- [Dependency-Check 분석기](https://dependency-check.github.io/DependencyCheck/analyzers/index.html), [자료 출처](https://dependency-check.github.io/DependencyCheck/data/index.html)
+- 취약점 자료: [LastJ](guide.md), [Trivy](https://trivy.dev/docs/latest/guide/scanner/vulnerability/), [Grype](https://oss.anchore.com/docs/reference/grype/data-sources), [Grype 설정](https://oss.anchore.com/docs/reference/grype/configuration), [Snyk](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/manage-vulnerabilities/snyk-vulnerability-database)
 - Snyk [JAR 점검](https://docs.snyk.io/developer-tools/snyk-cli/scan-and-maintain-projects-using-the-cli/scan-all-unmanaged-jar-files), [호출 분석](https://docs.snyk.io/manage-risk/prioritize-issues-for-fixing/reachability-analysis)
 - [Dependabot 지원 범위](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories), [IntelliJ 취약 의존성 점검](https://www.jetbrains.com/help/idea/package-analysis.html)
 - [OpenRewrite 라이선스](https://docs.openrewrite.org/licensing/openrewrite-licensing), [취약점 레시피](https://docs.openrewrite.org/recipes/java/dependencies/dependencyvulnerabilitycheck), [미사용 의존성 레시피](https://docs.openrewrite.org/recipes/java/dependencies/removeunuseddependencies)
 - [MTA CLI 안내](https://docs.redhat.com/en/documentation/migration_toolkit_for_applications/7.3/html-single/cli_guide/index), [Kantra](https://github.com/konveyor/kantra) (MTA의 기반인 Konveyor의 CLI)
 - [Copilot modernization FAQ](https://learn.microsoft.com/en-us/azure/developer/java/migration/migrate-github-copilot-app-modernization-for-java-faq)
-- [Apache Tomcat Migration Tool for Jakarta EE](https://github.com/apache/tomcat-jakartaee-migration), [Renovate 설정](https://docs.renovatebot.com/configuration-options)
