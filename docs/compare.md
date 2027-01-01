@@ -18,11 +18,7 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 | Java·빌드 도구 없이 실행 | O | O | O | O | X | X | △ | X |
 | 인터넷 없이 사용 | O | O | O | O | △ | X | X | X |
 | 소스 없이 WAR·EAR 진단 | O | O | O | △ | O | △ | X | X |
-| 취약점 자료: OSV | O | X | X | O | X | X | X | X |
-| 취약점 자료: GitHub Advisory | O | O | O | O | X | X | O | X |
-| 취약점 자료: NVD | X | △ | △ | X | O | △ | X | △ |
-| 실제 악용 표시 (CISA KEV) | O | X | O | X | O | O | X | X |
-| 그 밖의 자료 | - | - | - | - | OSS Index | 자체 DB | - | Mend.io |
+| 취약점 자료 | OSV | GitHub Advisory | GitHub Advisory | OSV | NVD, OSS Index | 자체 DB | GitHub Advisory | Mend.io |
 | 비용 | 조건부 무료 | 무료 | 무료 | 무료 | 무료 | 무료 한도와 유료 | GitHub에서 무료 | IDE에 포함 |
 
 - **사용 여부 △:** 소스가 있을 때 취약한 코드를 호출하는지 확인합니다.
@@ -32,8 +28,6 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 - **Snyk:** 일반 WAR는 압축을 풀어 jar를 점검하며 Maven이 필요합니다.
 - **Dependabot:** GitHub 저장소에서 동작합니다.
 - **LastJ 비용:** 자기 시스템 점검과 비영리 사용은 무료, 대가를 받는 업무에 쓰면 유료입니다.
-- **GitHub Advisory:** LastJ와 OSV-Scanner는 OSV를 통해 받습니다.
-- **NVD △:** Trivy는 심각도에만 쓰고, Grype는 Java 라이브러리를 NVD에서 찾는 기능이 기본으로 꺼져 있습니다. Snyk와 Mend.io는 자체 자료에 반영합니다.
 
 ## 업그레이드·변환 도구
 
@@ -56,7 +50,7 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 - [Trivy Java 지원](https://trivy.dev/docs/latest/guide/coverage/language/java), [Grype](https://github.com/anchore/grype)
 - OSV-Scanner [지원 대상](https://google.github.io/osv-scanner/supported-languages-and-lockfiles), [오프라인](https://google.github.io/osv-scanner/usage/offline-mode), [자동 수정](https://google.github.io/osv-scanner/experimental/guided-remediation)
 - [Dependency-Check 분석기](https://dependency-check.github.io/DependencyCheck/analyzers/index.html), [자료 출처](https://dependency-check.github.io/DependencyCheck/data/index.html)
-- 취약점 자료: [OSV 출처](https://osv.dev/), [Mend.io](https://mend.io/vulnerability-database), [Snyk KEV](https://updates.snyk.io/identify-cisa-kev-vulnerabilities-for-compliance/), [Copilot CVE 점검](https://learn.microsoft.com/en-us/azure/developer/java/migration/migrate-github-copilot-app-modernization-for-java-secure-your-application), [LastJ](guide.md), [Trivy](https://trivy.dev/docs/latest/guide/scanner/vulnerability/), [Grype](https://oss.anchore.com/docs/reference/grype/data-sources), [Grype 설정](https://oss.anchore.com/docs/reference/grype/configuration), [Snyk](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/manage-vulnerabilities/snyk-vulnerability-database)
+- 취약점 자료: [OSV 출처](https://osv.dev/), [Mend.io](https://mend.io/vulnerability-database), [Copilot CVE 점검](https://learn.microsoft.com/en-us/azure/developer/java/migration/migrate-github-copilot-app-modernization-for-java-secure-your-application), [LastJ](guide.md), [Trivy](https://trivy.dev/docs/latest/guide/scanner/vulnerability/), [Grype](https://oss.anchore.com/docs/reference/grype/data-sources), [Grype 설정](https://oss.anchore.com/docs/reference/grype/configuration), [Snyk](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/manage-vulnerabilities/snyk-vulnerability-database)
 - Snyk [JAR 점검](https://docs.snyk.io/developer-tools/snyk-cli/scan-and-maintain-projects-using-the-cli/scan-all-unmanaged-jar-files), [호출 분석](https://docs.snyk.io/manage-risk/prioritize-issues-for-fixing/reachability-analysis)
 - [Dependabot 지원 범위](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories), [IntelliJ 취약 의존성 점검](https://www.jetbrains.com/help/idea/package-analysis.html)
 - [OpenRewrite 라이선스](https://docs.openrewrite.org/licensing/openrewrite-licensing), [취약점 레시피](https://docs.openrewrite.org/recipes/java/dependencies/dependencyvulnerabilitycheck), [미사용 의존성 레시피](https://docs.openrewrite.org/recipes/java/dependencies/removeunuseddependencies)
