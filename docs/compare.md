@@ -33,7 +33,7 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 - **Dependabot:** GitHub 저장소에서 동작합니다.
 - **LastJ 비용:** 자기 시스템 점검과 비영리 사용은 무료, 대가를 받는 업무에 쓰면 유료입니다.
 - **GitHub Advisory:** LastJ와 OSV-Scanner는 OSV를 통해 받습니다.
-- **NVD △:** Trivy는 심각도에만 쓰고, Grype는 Java 이름 대조가 기본으로 꺼져 있습니다. Snyk와 Mend.io는 자체 자료에 반영합니다.
+- **NVD △:** Trivy는 심각도에만 쓰고, Grype는 Java 라이브러리를 NVD에서 찾는 기능이 기본으로 꺼져 있습니다. Snyk와 Mend.io는 자체 자료에 반영합니다.
 
 ## 업그레이드·변환 도구
 
