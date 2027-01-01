@@ -58,3 +58,4 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 - [OpenRewrite 라이선스](https://docs.openrewrite.org/licensing/openrewrite-licensing), [취약점 레시피](https://docs.openrewrite.org/recipes/java/dependencies/dependencyvulnerabilitycheck), [미사용 의존성 레시피](https://docs.openrewrite.org/recipes/java/dependencies/removeunuseddependencies)
 - [MTA CLI 안내](https://docs.redhat.com/en/documentation/migration_toolkit_for_applications/7.3/html-single/cli_guide/index), [Kantra](https://github.com/konveyor/kantra) (MTA의 기반인 Konveyor의 CLI)
 - [Copilot modernization FAQ](https://learn.microsoft.com/en-us/azure/developer/java/migration/migrate-github-copilot-app-modernization-for-java-faq)
+- [Apache Tomcat Migration Tool for Jakarta EE](https://github.com/apache/tomcat-jakartaee-migration), [Renovate 설정](https://docs.renovatebot.com/configuration-options)
