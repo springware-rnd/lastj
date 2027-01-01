@@ -18,7 +18,7 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 | Java·빌드 도구 없이 실행 | O | O | O | O | X | X | △ | X |
 | 인터넷 없이 사용 | O | O | O | O | △ | X | X | X |
 | 소스 없이 WAR·EAR 진단 | O | O | O | △ | O | △ | X | X |
-| 취약점 자료 | OSV, GitHub Advisory, NVD | GitHub Advisory | GitHub Advisory | OSV, GitHub Advisory | NVD, OSS Index | 자체 DB | GitHub Advisory | Mend.io |
+| 취약점 자료 | OSV, GitHub Advisory | GitHub Advisory | GitHub Advisory | OSV, GitHub Advisory | NVD, OSS Index | 자체 DB | GitHub Advisory | Mend.io |
 | 비용 | 조건부 무료 | 무료 | 무료 | 무료 | 무료 | 무료 한도와 유료 | GitHub에서 무료 | IDE에 포함 |
 
 - **사용 여부 △:** 소스가 있을 때 취약한 코드를 호출하는지 확인합니다.
@@ -28,7 +28,6 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 - **Snyk:** 일반 WAR는 압축을 풀어 jar를 점검하며 Maven이 필요합니다.
 - **Dependabot:** GitHub 저장소에서 동작합니다.
 - **LastJ 비용:** 자기 시스템 점검과 비영리 사용은 무료, 대가를 받는 업무에 쓰면 유료입니다.
-- **LastJ의 NVD:** 추가할 예정이며 현재 배포판(1.4)에는 없습니다.
 
 ## 업그레이드·변환 도구
 
@@ -40,7 +39,7 @@ O: 지원 &nbsp; △: 일부 지원하거나 조건이 있음 &nbsp; X: 지원�
 | **지원 종료** | O | X | X | O | X | △ (오래 갱신 없는 것) |
 | **소스 없이 WAR·EAR 진단** | O | X | O | X | X (변환만) | X |
 | **인터넷 없이 사용** | O | △ (내부 저장소 구성) | △ (결과가 줄 수 있음) | X | O | △ (저장소 접근 필요) |
-| 취약점 자료 | OSV, GitHub Advisory, NVD | GitHub Advisory | X | GitHub Advisory | X | GitHub, OSV |
+| 취약점 자료 | OSV, GitHub Advisory | GitHub Advisory | X | GitHub Advisory | X | GitHub, OSV |
 | 올릴 버전과 고칠 파일 안내 | O | △ | △ | O | X | △ |
 | 소스 자동 수정 | O | O | △ (AI 기능) | O | △ (javax→jakarta) | △ (버전만) |
 | 주요 기능 | 취약점·지원 종료 진단, 업그레이드 안내 | 레시피로 코드 변환 | 이관 분석 | AI로 업그레이드와 수정 | Jakarta 변환 | 버전 갱신 요청 생성 |
